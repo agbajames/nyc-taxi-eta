@@ -1,0 +1,401 @@
+{
+  "generated_at_utc": "2026-07-18T22:52:05.672319+00:00",
+  "runtime_seconds": 321.1050411250035,
+  "input": {
+    "trip_file": "data/raw/yellow_tripdata_2026-01.parquet",
+    "route_matrix": "data/derived/zone_route_matrix.parquet",
+    "expected_month": "2026-01",
+    "validation_days": 7,
+    "tuning_days": 3,
+    "min_group_count": 20
+  },
+  "cleaning": {
+    "input_rows": 3724889,
+    "null_required_rows": 0,
+    "outside_expected_month_rows": 7,
+    "non_positive_duration_rows": 45070,
+    "implausible_duration_rows": 43198,
+    "invalid_zone_rows": 23376,
+    "output_rows": 3613238
+  },
+  "split": {
+    "tuning_cutoff": "2026-01-22T00:00:00",
+    "validation_cutoff": "2026-01-25T00:00:00",
+    "core_train_rows": 2413890,
+    "tuning_rows": 412880,
+    "full_train_rows": 2826770,
+    "validation_rows": 786468
+  },
+  "route_matrix": {
+    "rows": 69169,
+    "max_snap_distance_m": 1261.8505202662964,
+    "low_quality_zone_ids": [
+      2,
+      99,
+      103,
+      104,
+      105,
+      110,
+      111
+    ]
+  },
+  "model": {
+    "algorithm": "LightGBM gradient-boosted decision trees",
+    "objective": "L1 / median regression",
+    "best_iteration": 1198,
+    "parameters": {
+      "boosting_type": "gbdt",
+      "class_weight": null,
+      "colsample_bytree": 0.9,
+      "importance_type": "split",
+      "learning_rate": 0.05,
+      "max_depth": -1,
+      "min_child_samples": 500,
+      "min_child_weight": 0.001,
+      "min_split_gain": 0.0,
+      "n_estimators": 1198,
+      "n_jobs": -1,
+      "num_leaves": 127,
+      "objective": "regression_l1",
+      "random_state": 42,
+      "reg_alpha": 0.0,
+      "reg_lambda": 1.0,
+      "subsample": 1.0,
+      "subsample_for_bin": 200000,
+      "subsample_freq": 0,
+      "max_bin": 127,
+      "force_col_wise": true,
+      "verbosity": -1
+    },
+    "features": [
+      "pickup_zone",
+      "dropoff_zone",
+      "hour",
+      "day_of_week",
+      "hour_of_week",
+      "hour_sin",
+      "hour_cos",
+      "week_sin",
+      "week_cos",
+      "haversine_distance_m",
+      "road_distance_m",
+      "free_flow_time_s",
+      "detour_ratio",
+      "connector_distance_m",
+      "low_route_quality",
+      "same_zone"
+    ],
+    "feature_importance": [
+      {
+        "feature": "free_flow_time_s",
+        "gain": 20465313.647187233,
+        "split": 3739,
+        "gain_share": 0.5898260329691545
+      },
+      {
+        "feature": "dropoff_zone",
+        "gain": 3293175.993595004,
+        "split": 48653,
+        "gain_share": 0.09491185748029618
+      },
+      {
+        "feature": "road_distance_m",
+        "gain": 3249732.9041001797,
+        "split": 2585,
+        "gain_share": 0.09365979432707996
+      },
+      {
+        "feature": "pickup_zone",
+        "gain": 2702236.2365828753,
+        "split": 45571,
+        "gain_share": 0.07788052052592093
+      },
+      {
+        "feature": "haversine_distance_m",
+        "gain": 1373949.585297227,
+        "split": 3188,
+        "gain_share": 0.03959828065018975
+      },
+      {
+        "feature": "hour",
+        "gain": 1042375.6205056906,
+        "split": 8000,
+        "gain_share": 0.030042064720133606
+      },
+      {
+        "feature": "hour_cos",
+        "gain": 635693.963891387,
+        "split": 5143,
+        "gain_share": 0.018321187516030422
+      },
+      {
+        "feature": "week_sin",
+        "gain": 556051.1796132326,
+        "split": 7328,
+        "gain_share": 0.016025821399720825
+      },
+      {
+        "feature": "week_cos",
+        "gain": 384323.30729460716,
+        "split": 7282,
+        "gain_share": 0.0110764924313935
+      },
+      {
+        "feature": "hour_sin",
+        "gain": 283701.6276501417,
+        "split": 4510,
+        "gain_share": 0.008176498463133687
+      },
+      {
+        "feature": "day_of_week",
+        "gain": 228903.47253501415,
+        "split": 1153,
+        "gain_share": 0.006597173611201777
+      },
+      {
+        "feature": "hour_of_week",
+        "gain": 220158.44455206394,
+        "split": 7469,
+        "gain_share": 0.006345135198680467
+      },
+      {
+        "feature": "detour_ratio",
+        "gain": 152120.1645001173,
+        "split": 3832,
+        "gain_share": 0.0043842197929886695
+      },
+      {
+        "feature": "connector_distance_m",
+        "gain": 109466.93165373802,
+        "split": 2495,
+        "gain_share": 0.0031549209140757013
+      },
+      {
+        "feature": "low_route_quality",
+        "gain": 0.0,
+        "split": 0,
+        "gain_share": 0.0
+      },
+      {
+        "feature": "same_zone",
+        "gain": 0.0,
+        "split": 0,
+        "gain_share": 0.0
+      }
+    ]
+  },
+  "metrics": {
+    "global_median": {
+      "mae_seconds": 597.9213432714364,
+      "median_absolute_error_seconds": 379.0,
+      "rmse_seconds": 936.5140894807176,
+      "p90_absolute_error_seconds": 1389.0,
+      "mean_error_seconds": -357.8365998362298
+    },
+    "hierarchical_historical_median": {
+      "mae_seconds": 409.38015787037745,
+      "median_absolute_error_seconds": 220.0,
+      "rmse_seconds": 701.2927576012597,
+      "p90_absolute_error_seconds": 981.5,
+      "mean_error_seconds": -301.038389355956
+    },
+    "lightgbm_without_road_features": {
+      "mae_seconds": 335.8396131969647,
+      "median_absolute_error_seconds": 194.27792132822975,
+      "rmse_seconds": 543.4178544410131,
+      "p90_absolute_error_seconds": 799.3376599365408,
+      "mean_error_seconds": -240.43998351311197
+    },
+    "lightgbm": {
+      "mae_seconds": 327.60793324237324,
+      "median_absolute_error_seconds": 191.37030373276644,
+      "rmse_seconds": 524.8508523274711,
+      "p90_absolute_error_seconds": 781.6041628851624,
+      "mean_error_seconds": -240.51081274288057
+    }
+  },
+  "improvement": {
+    "mae_vs_global_percent": 45.20885783238379,
+    "mae_vs_historical_percent": 19.974642897542644,
+    "p90_vs_historical_percent": 20.366361397334448,
+    "mae_from_road_features_percent": 2.451074748518043
+  },
+  "historical_fallback_coverage": {
+    "global": 27182,
+    "od_hour_key": 232164,
+    "od_key": 509636,
+    "pu_hour_key": 17486
+  },
+  "latency_single_thread": {
+    "batch_rows": 10000,
+    "batch_median_ms": 468.018874500558,
+    "batch_p95_ms": 489.4066873504926,
+    "throughput_rows_per_second": 21366.659647373,
+    "single_row_median_ms": 0.37868699655518867,
+    "single_row_p95_ms": 0.40078125166473905
+  },
+  "error_slices": {
+    "route_familiarity": {
+      "1-19": {
+        "rows": 42167,
+        "mae_seconds": 544.0093693510269,
+        "median_absolute_error_seconds": 320.3548602851861,
+        "rmse_seconds": 839.9130476326199,
+        "p90_absolute_error_seconds": 1338.1540427699279,
+        "mean_error_seconds": -326.1695231691587
+      },
+      "100+": {
+        "rows": 676050,
+        "mae_seconds": 305.4850215066486,
+        "median_absolute_error_seconds": 181.69900892734933,
+        "rmse_seconds": 482.4882851968268,
+        "p90_absolute_error_seconds": 729.8610768966201,
+        "mean_error_seconds": -231.15823871350898
+      },
+      "20-99": {
+        "rows": 65750,
+        "mae_seconds": 404.61707589494813,
+        "median_absolute_error_seconds": 240.63058772858096,
+        "rmse_seconds": 645.1013579729818,
+        "p90_absolute_error_seconds": 947.9934570601195,
+        "mean_error_seconds": -282.20323099176477
+      },
+      "unseen": {
+        "rows": 2501,
+        "mae_seconds": 634.6227245803193,
+        "median_absolute_error_seconds": 394.02012942973033,
+        "rmse_seconds": 928.6749199774694,
+        "p90_absolute_error_seconds": 1535.2841400192956,
+        "mean_error_seconds": -228.33981320174888
+      }
+    },
+    "distance_band": {
+      "0-2km": {
+        "rows": 225901,
+        "mae_seconds": 229.8750940121697,
+        "median_absolute_error_seconds": 140.63068985013655,
+        "rmse_seconds": 369.9270146291626,
+        "p90_absolute_error_seconds": 532.533151731011,
+        "mean_error_seconds": -162.598216733182
+      },
+      "10-20km": {
+        "rows": 64233,
+        "mae_seconds": 529.0771162842763,
+        "median_absolute_error_seconds": 303.7903237854139,
+        "rmse_seconds": 818.5408211502508,
+        "p90_absolute_error_seconds": 1326.0359688634137,
+        "mean_error_seconds": -364.3388081288845
+      },
+      "2-5km": {
+        "rows": 330917,
+        "mae_seconds": 305.58430433661994,
+        "median_absolute_error_seconds": 192.87926000520793,
+        "rmse_seconds": 464.5790108132937,
+        "p90_absolute_error_seconds": 719.0591179908787,
+        "mean_error_seconds": -235.5752377665913
+      },
+      "20km+": {
+        "rows": 25399,
+        "mae_seconds": 644.2839029296396,
+        "median_absolute_error_seconds": 436.1095764789884,
+        "rmse_seconds": 904.7891197012882,
+        "p90_absolute_error_seconds": 1507.230020485338,
+        "mean_error_seconds": -356.9382577368994
+      },
+      "5-10km": {
+        "rows": 140018,
+        "mae_seconds": 387.46963911683144,
+        "median_absolute_error_seconds": 235.4738219841704,
+        "rmse_seconds": 600.4433859145038,
+        "p90_absolute_error_seconds": 914.9392533299254,
+        "mean_error_seconds": -299.9518468426629
+      }
+    },
+    "time_band": {
+      "commute_peak": {
+        "rows": 246137,
+        "mae_seconds": 374.0853669039278,
+        "median_absolute_error_seconds": 226.3988013742911,
+        "rmse_seconds": 576.4409127569648,
+        "p90_absolute_error_seconds": 887.7371742727612,
+        "mean_error_seconds": -281.44395774195016
+      },
+      "off_peak": {
+        "rows": 540331,
+        "mae_seconds": 306.4360662031804,
+        "median_absolute_error_seconds": 178.32759001308807,
+        "rmse_seconds": 499.58698476028525,
+        "p90_absolute_error_seconds": 723.8476881162455,
+        "mean_error_seconds": -221.8645357189156
+      }
+    },
+    "pickup_borough": {
+      "Bronx": {
+        "rows": 8569,
+        "mae_seconds": 567.6679195843806,
+        "median_absolute_error_seconds": 319.1095216470178,
+        "rmse_seconds": 884.5144328517531,
+        "p90_absolute_error_seconds": 1437.3372692771663,
+        "mean_error_seconds": -341.83084355022504
+      },
+      "Brooklyn": {
+        "rows": 40497,
+        "mae_seconds": 452.4861486639249,
+        "median_absolute_error_seconds": 268.93386414484735,
+        "rmse_seconds": 709.6785676825872,
+        "p90_absolute_error_seconds": 1079.1159771427003,
+        "mean_error_seconds": -287.7770851211282
+      },
+      "EWR": {
+        "rows": 5,
+        "mae_seconds": 783.0998387063904,
+        "median_absolute_error_seconds": 79.29576084105577,
+        "rmse_seconds": 1631.3691100340861,
+        "p90_absolute_error_seconds": 2231.475070128896,
+        "mean_error_seconds": -682.1200945744433
+      },
+      "Manhattan": {
+        "rows": 665990,
+        "mae_seconds": 301.5992502932484,
+        "median_absolute_error_seconds": 180.11196285246655,
+        "rmse_seconds": 478.3663305640937,
+        "p90_absolute_error_seconds": 716.0911959396526,
+        "mean_error_seconds": -229.8300250731733
+      },
+      "Queens": {
+        "rows": 71237,
+        "mae_seconds": 470.37316831779583,
+        "median_absolute_error_seconds": 276.086694656257,
+        "rmse_seconds": 721.0211470567635,
+        "p90_absolute_error_seconds": 1158.2344564695459,
+        "mean_error_seconds": -301.6646820571213
+      },
+      "Staten Island": {
+        "rows": 170,
+        "mae_seconds": 532.3793085431657,
+        "median_absolute_error_seconds": 350.7208758264772,
+        "rmse_seconds": 759.9007152534833,
+        "p90_absolute_error_seconds": 1329.4530565617995,
+        "mean_error_seconds": -77.6753357460775
+      }
+    },
+    "route_quality": {
+      "low_proxy_quality": {
+        "rows": 14,
+        "mae_seconds": 335.8340287064198,
+        "median_absolute_error_seconds": 329.8602831844655,
+        "rmse_seconds": 407.41689777551994,
+        "p90_absolute_error_seconds": 683.8282176424296,
+        "mean_error_seconds": 112.97316313912825
+      },
+      "standard": {
+        "rows": 786454,
+        "mae_seconds": 327.60778680617153,
+        "median_absolute_error_seconds": 191.368889783324,
+        "rmse_seconds": 524.8527089447426,
+        "p90_absolute_error_seconds": 781.617720662928,
+        "mean_error_seconds": -240.51710526051326
+      }
+    }
+  }
+}

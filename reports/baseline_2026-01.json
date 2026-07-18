@@ -1,0 +1,50 @@
+{
+  "generated_at_utc": "2026-07-18T22:17:54.670337+00:00",
+  "input": {
+    "path": "data/raw/yellow_tripdata_2026-01.parquet",
+    "max_rows": null,
+    "validation_days": 7,
+    "min_group_count": 20,
+    "expected_month": "2026-01"
+  },
+  "cleaning": {
+    "input_rows": 3724889,
+    "null_required_rows": 0,
+    "outside_expected_month_rows": 7,
+    "non_positive_duration_rows": 45070,
+    "implausible_duration_rows": 43198,
+    "invalid_zone_rows": 23376,
+    "output_rows": 3613238
+  },
+  "split": {
+    "cutoff": "2026-01-25T00:00:00",
+    "train_rows": 2826770,
+    "validation_rows": 786468,
+    "train_start": "2026-01-01T00:00:00",
+    "train_end": "2026-01-24T23:59:59",
+    "validation_start": "2026-01-25T00:00:00",
+    "validation_end": "2026-01-31T23:59:59"
+  },
+  "metrics": {
+    "global_median": {
+      "mae_seconds": 597.9213432714364,
+      "median_absolute_error_seconds": 379.0,
+      "rmse_seconds": 936.5140894807176,
+      "p90_absolute_error_seconds": 1389.0,
+      "mean_error_seconds": -357.8365998362298
+    },
+    "hierarchical_historical_median": {
+      "mae_seconds": 409.38015787037745,
+      "median_absolute_error_seconds": 220.0,
+      "rmse_seconds": 701.2927576012597,
+      "p90_absolute_error_seconds": 981.5,
+      "mean_error_seconds": -301.038389355956
+    }
+  },
+  "hierarchical_fallback_coverage": {
+    "global": 27182,
+    "od_hour_key": 232164,
+    "od_key": 509636,
+    "pu_hour_key": 17486
+  }
+}

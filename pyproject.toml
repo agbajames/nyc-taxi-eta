@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nyc-taxi-eta-prototype"
+version = "0.2.0"
+description = "Leakage-safe geospatial ETA prediction using NYC TLC trips and a local road graph."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "joblib>=1.4,<2",
+  "lightgbm>=4.5,<5",
+  "matplotlib>=3.9,<4",
+  "numpy>=2.0,<3",
+  "pandas>=2.2,<3",
+  "pyarrow>=17,<24",
+  "scikit-learn>=1.5,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+geo = ["geopandas>=1.0,<2", "osmnx>=2.0,<3", "shapely>=2.0,<3"]
+
+[project.scripts]
+eta-baseline = "eta_prototype.cli:main"
+eta-build-routes = "eta_prototype.geospatial:main"
+eta-train-gbm = "eta_prototype.model:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
